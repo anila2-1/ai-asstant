@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal AI Assistant Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="dashboard-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-logo">AI</div>
+        <div>
+          <h1>AssistHQ</h1>
+          <p>Personal AI Dashboard</p>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-section="overview">Overview</button>
+        <button class="nav-item" data-section="tasks">Task Manager</button>
+        <button class="nav-item" data-section="notes">Quick Notes</button>
+        <button class="nav-item" data-section="planner">Daily Planner</button>
+        <button class="nav-item" data-section="habits">Habit Tracker</button>
+        <button class="nav-item" data-section="projects">Project Manager</button>
+        <button class="nav-item" data-section="assistant">AI Assistant</button>
+      </nav>
+      <div class="sidebar-footer">
+        <p>Dark mode with neon gradients, clean UX and quick access.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="search-bar">
+          <span>🔍</span>
+          <input id="globalSearch" type="search" placeholder="Search tasks, notes, habits..." />
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn">📩</button>
+          <button class="icon-btn">🔔</button>
+          <div class="profile-chip">MJ</div>
+        </div>
+      </header>
+
+      <section class="hero-panel">
+        <div>
+          <p class="eyebrow">Welcome back, <strong>Creative Leader</strong></p>
+          <h2>Elevate every workday with your AI command center.</h2>
+          <p>Track progress, capture ideas, and stay accountable with a premium dashboard built for makers.</p>
+        </div>
+        <div class="hero-status">
+          <div class="status-pill">Insights enabled</div>
+          <div class="status-pill gradient">Pro features preview</div>
+        </div>
+      </section>
+
+      <section class="overview-grid">
+        <article class="card stat-card">
+          <div class="stat-title">Tasks Completed</div>
+          <h3 id="statTasks">0</h3>
+          <p>Today's accomplishments</p>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-title">Notes Saved</div>
+          <h3 id="statNotes">0</h3>
+          <p>Ideas & journal entries</p>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-title">Habits Active</div>
+          <h3 id="statHabits">0</h3>
+          <p>Daily routine streaks</p>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-title">Project Health</div>
+          <h3 id="statProjects">0%</h3>
+          <p>Overall progress score</p>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="overview">
+        <article class="card wide-card">
+          <div class="card-header">
+            <div>
+              <h3>Productivity Analytics</h3>
+              <p>Performance summary across your daily workflow.</p>
+            </div>
+          </div>
+          <div class="analytics-panel">
+            <div class="analytics-item">
+              <span>Focus</span>
+              <strong id="analyticFocus">82%</strong>
+            </div>
+            <div class="analytics-item">
+              <span>Planning</span>
+              <strong id="analyticPlanning">74%</strong>
+            </div>
+            <div class="analytics-item">
+              <span>Completion</span>
+              <strong id="analyticCompletion">68%</strong>
+            </div>
+            <div class="analytics-item">
+              <span>Balance</span>
+              <strong id="analyticBalance">90%</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="card small-card" id="assistant" aria-label="AI Assistant Panel">
+          <div class="card-header">
+            <h3>AI Assistant Panel</h3>
+          </div>
+          <div class="assistant-ui">
+            <div class="assistant-output">Ready to generate a prompt, capture a task, or summarize your next steps.</div>
+            <div class="assistant-actions">
+              <button>Run Summary</button>
+              <button>Chat Mode</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="tasks">
+        <article class="card">
+          <div class="card-header">
+            <h3>Task Manager</h3>
+            <button class="secondary-btn" id="addTaskBtn">+ Add Task</button>
+          </div>
+          <div class="form-block hidden" id="taskFormBlock">
+            <input id="taskInput" type="text" placeholder="New task title" />
+            <button id="saveTask">Save task</button>
+          </div>
+          <ul class="item-list" id="taskList"></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Quick Notes</h3>
+            <button class="secondary-btn" id="addNoteBtn">+ New Note</button>
+          </div>
+          <div class="form-block hidden" id="noteFormBlock">
+            <input id="noteTitle" type="text" placeholder="Note title" />
+            <textarea id="noteContent" rows="4" placeholder="Write your note..."></textarea>
+            <button id="saveNote">Save note</button>
+          </div>
+          <div class="note-grid" id="noteList"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="planner">
+        <article class="card">
+          <div class="card-header">
+            <h3>Daily Planner</h3>
+            <button class="secondary-btn" id="addPlanBtn">+ Add Plan</button>
+          </div>
+          <div class="form-block hidden" id="planFormBlock">
+            <input id="planTime" type="time" />
+            <input id="planText" type="text" placeholder="Plan for the day" />
+            <button id="savePlan">Add plan</button>
+          </div>
+          <ul class="item-list" id="planList"></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3>Habit Tracker</h3>
+            <button class="secondary-btn" id="addHabitBtn">+ New Habit</button>
+          </div>
+          <div class="form-block hidden" id="habitFormBlock">
+            <input id="habitName" type="text" placeholder="Habit name" />
+            <button id="saveHabit">Add habit</button>
+          </div>
+          <ul class="item-list" id="habitList"></ul>
+        </article>
+      </section>
+
+      <section class="dashboard-grid" id="projects">
+        <article class="card wide-card">
+          <div class="card-header">
+            <h3>Project Manager</h3>
+            <button class="secondary-btn" id="addProjectBtn">+ New Project</button>
+          </div>
+          <div class="form-block hidden" id="projectFormBlock">
+            <input id="projectTitle" type="text" placeholder="Project title" />
+            <select id="projectStatus">
+              <option value="Planning">Planning</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Review">Review</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <input id="projectProgress" type="range" min="0" max="100" value="30" />
+            <div class="range-label">Progress: <span id="projectProgressValue">30%</span></div>
+            <button id="saveProject">Create project</button>
+          </div>
+          <div class="project-list" id="projectList"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
